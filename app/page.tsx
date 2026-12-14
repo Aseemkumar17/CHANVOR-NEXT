@@ -1,69 +1,105 @@
 import Image from "next/image";
+import Link from "next/link";
+import { Suspense } from "react";
+import { getCategories } from "./api/categories";
+import { getHeroBanners } from "./api/hero-banners";
+import { CategoryCarousel } from "./category-carousel";
+import { PieceGrid } from "./edit";
+import HeroMedia from "./hero-media";
+import styles from "./home.module.css";
+
+const contactEmail = process.env.CONTACT_EMAIL?.trim();
+const supportEmail = contactEmail && /^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/.test(contactEmail) ? contactEmail : null;
+
+async function HeroBanners() {
+  const slides = await getHeroBanners();
+  return slides.length > 0 ? <HeroMedia slides={slides} /> : null;
+}
+
+async function CategoryGrid() {
+  const categories = await getCategories();
+  if (!categories) return <p className="catalog-status">Could not load categories. Please refresh to try again.</p>;
+  if (!categories.length) return <p className="catalog-status">No categories are available yet.</p>;
+
+  return <CategoryCarousel count={categories.length}>
+    {categories.map(category => <Link
+      className={styles.categoryCard}
+      href={{ pathname: "/collection", query: { category: category.id } }}
+      key={category.id}
+    >
+      <div className={styles.categoryPhoto}>
+        {category.image && <Image
+          src={category.image}
+          alt=""
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1520px) 33vw, 480px"
+          unoptimized
+        />}
+      </div>
+      <div className={styles.categoryCaption}>
+        <h3>{category.title}</h3>
+        <span className={styles.categoryAction} aria-hidden="true">Explore <span>↗</span></span>
+      </div>
+    </Link>)}
+  </CategoryCarousel>;
+}
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+  return <main id="main-content">
+    <section className="hero" aria-label="The Founding Edit campaign">
+      <Suspense fallback={null}><HeroBanners /></Suspense>
+    </section>
+    <section className={`section ${styles.homeCollection}`} id="collection" aria-labelledby="collection-title">
+      <div className="section-heading">
+        <h2 id="collection-title">Explore the collection</h2>
+        <Link className={styles.collectionLink} href="/collection" aria-label="View all pieces">
+          View all <span aria-hidden="true">↗</span>
+        </Link>
+      </div>
+      <Suspense fallback={<p className="catalog-status">Loading the collection…</p>}>
+        <PieceGrid limit={4} />
+      </Suspense>
+    </section>
+    <section className={`section ${styles.categories}`} aria-labelledby="categories-title">
+      <div className="section-heading"><h2 id="categories-title">Shop by category</h2></div>
+      <Suspense fallback={<p className="catalog-status">Loading categories…</p>}>
+        <CategoryGrid />
+      </Suspense>
+    </section>
+    <section className="brand-story" id="about" aria-labelledby="about-title">
+      <div className="section brand-story-inner">
+        <div><p className="eyebrow">About CHANVOR</p><h2 id="about-title">A wardrobe built around layers.</h2></div>
+        <div className="brand-story-copy">
+          <p>The Founding Edit starts with familiar shapes. A hoodie under a coat, a crewneck over a tee, or a single layer with straight-leg trousers.</p>
+          <p>Explore each piece’s color and details to see how it fits into your wardrobe.</p>
+          <Link className="button" href="/collection">Browse pieces</Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+      </div>
+    </section>
+    <section className={`section ${styles.contact}`} id="contact" aria-labelledby="contact-title">
+      <div className={styles.contactIntro}>
+        <h2 id="contact-title">Contact us</h2>
+        <p>Questions about a piece, its fit, or your CHANVOR account?</p>
+        {supportEmail ? <>
+          <a className="button" href={`mailto:${supportEmail}?subject=CHANVOR%20enquiry`}>Email CHANVOR <span aria-hidden="true">↗</span></a>
+          <p className={styles.emailAddress}>{supportEmail}</p>
+        </> : <p>Our contact email will be listed here when it’s available. In the meantime, see the answers to common questions.</p>}
+      </div>
+      <div className={styles.questions}>
+        <h3>Common questions</h3>
+        <details>
+          <summary>Where can I find fit information?</summary>
+          <p>Open a piece in the <Link href="/collection">collection</Link> to see its fit notes, available colors, and product photos.</p>
+        </details>
+        <details>
+          <summary>What if my signup code doesn’t arrive?</summary>
+          <p>Check your spam folder and confirm your email is correct. You can request a new code from the signup screen.</p>
+        </details>
+        <details>
+          <summary>Where can I view my profile?</summary>
+          <p>Open <Link href="/profile">Account</Link> and log in to see your profile details.</p>
+        </details>
+      </div>
+    </section>
+  </main>;
 }

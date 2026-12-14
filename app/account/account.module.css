@@ -1,0 +1,223 @@
+﻿.account {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  min-height: 100svh;
+  padding: clamp(1rem, 2vw, 2rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+.media {
+  position: sticky;
+  top: clamp(1rem, 2vw, 2rem);
+  align-self: start;
+  height: calc(100svh - 2 * clamp(1rem, 2vw, 2rem));
+  min-height: 30rem;
+  overflow: hidden;
+  background: #383732 url("/chanvor-login-poster.jpg") center / cover no-repeat;
+}
+.media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.account[data-auth] {
+  --artwork: url("/account-artwork.png");
+  --ink: #111;
+  --accent: #000;
+  --line: #878787;
+  color: var(--ink);
+  background: #fff;
+  grid-template-columns: 51% 49%;
+  gap: 0;
+  padding: 0;
+}
+.photo {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  background: #94877e url("/221b8919-9e64-45c0-9b17-9dc349c58e4f.png") center / cover no-repeat;
+}
+.account[data-auth] .panel {
+  width: min(100% - 3rem, clamp(22rem, 29vw, 27rem));
+  align-content: center;
+  padding-block: 2.5rem;
+  gap: clamp(2.5rem, 7vh, 5rem);
+}
+.account[data-auth] .top { align-items: center; }
+
+.brand, .googleIcon, .appleIcon {
+  display: block;
+  background-image: var(--artwork);
+  background-repeat: no-repeat;
+  filter: contrast(1.2);
+  mix-blend-mode: multiply;
+}
+.brand {
+  width: 8.75rem;
+  aspect-ratio: 206 / 80;
+  background-size: 856.8% auto;
+  background-position: 65.17% 5.55%;
+}
+.panel {
+  display: grid;
+  align-content: center;
+  gap: clamp(2rem, 6vh, 4rem);
+  width: min(100%, 28rem);
+  padding-block: clamp(1rem, 4vw, 3rem);
+  justify-self: center;
+}
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+.textLink, .linkButton { font-size: .8rem; text-decoration: underline; text-underline-offset: .25rem; }
+.content { width: 100%; margin-inline: auto; }
+.content h1 { font-size: clamp(2.7rem, 4.2vw, 4.15rem); line-height: .99; overflow-wrap: anywhere; }
+.intro { margin-block: 1rem 1.8rem; color: var(--muted); font-size: .95rem; overflow-wrap: anywhere; }
+.form { display: grid; gap: 1rem; }
+.form label { display: grid; gap: .4rem; min-width: 0; font-size: .83rem; font-weight: 600; }
+.form input:not([type="file"]), .form select {
+  width: 100%;
+  min-width: 0;
+  min-height: 3.2rem;
+  padding: .65rem .8rem;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #9b9689;
+  border-radius: 0;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.account[data-auth] .textLink { text-decoration: none; font-size: .75rem; }
+.account[data-auth] .textLink:hover { text-decoration: underline; }
+.account[data-auth] .content h1, .divider {
+  font: 400 1rem/1.4 "Helvetica Neue", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .025em;
+}
+.greeting { margin-bottom: 2rem; }
+.credentials { display: grid; gap: 1.25rem; }
+.credentials label {
+  display: block;
+  color: #555;
+  font-size: .69rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.credentials input {
+  display: block;
+  width: 100%;
+  height: 2.2rem;
+  font: 400 .875rem Arial, sans-serif;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid #929292;
+  padding: 0;
+}
+.credentials input:focus { outline: none; border-color: black; box-shadow: 0 1px black; }
+.password { position: relative; }
+.password input { padding-right: 2.5rem; }
+.password button {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: grid;
+  place-items: center end;
+  width: 44px;
+  height: 40px;
+  border: 0;
+  padding: 0 .25rem;
+  background: transparent;
+  color: #444;
+}
+.password svg { width: 18px; }
+.credentials .primary, .googleField button {
+  min-height: 2.625rem;
+  padding: .5rem;
+  font-size: .78rem;
+  font-weight: 400;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.credentials .primary { margin-top: .35rem; }
+.switchMode { margin-top: 1rem; font-size: .8rem; }
+.switchMode a { margin-left: .25rem; text-decoration: underline; text-underline-offset: .2rem; }
+.fieldRow { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .9rem;
+  position: relative;
+  width: 100%;
+  min-height: 3.3rem;
+  padding: .7rem 2.35rem;
+  border: 1px solid var(--accent);
+  font-size: .88rem;
+  font-weight: 600;
+}
+.primary { background: var(--accent); color: #fff; }
+.account .primary:hover { background: var(--ink); color: #fff; }
+.primary span { position: absolute; right: 1rem; font-size: 1.2rem; line-height: 1; }
+.googleField {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.googleField button:disabled {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75em;
+  background: transparent;
+  border: 1px solid #333;
+  border-radius: 0;
+  color: var(--ink);
+
+  cursor: not-allowed;
+  opacity: 1;
+}
+.googleIcon, .appleIcon {
+  width: 1.52em;
+  aspect-ratio: 1;
+  background-size: 5515.625% auto;
+}
+.googleIcon { background-position: 64.57% 91.32%; }
+.appleIcon { background-position: 83.15% 91.32%; }
+.googleField:disabled { pointer-events: none; opacity: .65; }
+.account .primary:disabled, .account .linkButton:disabled { cursor: wait; opacity: .65; }
+.divider { margin-block: clamp(2rem, 6vh, 4rem) 1.25rem; font-size: .875rem; }
+.linkButton { border: 0; background: transparent; color: inherit; padding: .75rem 0; }
+.error { margin-top: .9rem; color: #9b2928; font-size: .85rem; }
+.form .upload { position: relative; display: flex; gap: .9rem; align-items: center; padding: .7rem; border: 1px dashed #9b9689; cursor: pointer; }
+.upload small { display: block; color: var(--muted); font-weight: 400; }
+.upload input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.upload:focus-within { outline: 2px solid #a48565; outline-offset: 4px; }
+.avatar { flex: 0 0 3rem; height: 3rem; display: grid; place-items: center; border-radius: 50%; background: var(--linen) center / cover; font-size: 1.4rem; font-weight: 400; }
+.profilePhoto { display: block; margin-top: 1.4rem; border-radius: 50%; object-fit: cover; }
+.details { margin-block: 1.35rem; }
+.details > div { display: grid; grid-template-columns: minmax(6rem, 1fr) minmax(0, 1.55fr); gap: .75rem; padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.details dt { color: var(--muted); }
+.details dd { margin: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 750px) {
+  .account { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0; }
+  .media { position: relative; top: auto; height: clamp(8rem, 24vw, 14rem); min-height: 0; width: min(100%, 28rem); justify-self: center; }
+  .media video { object-position: center 35%; }
+  .account[data-auth] { grid-template-columns: minmax(0, 1fr); }
+  .photo { position: relative; height: clamp(9rem, 27svh, 16rem); }
+  .account[data-auth] .panel { width: min(100% - 2.5rem, 28rem); padding-block: 1.25rem 2rem; gap: 1.5rem; }
+  .brand { width: min(36vw, 7rem); }
+  .greeting { margin-bottom: 1.25rem; }
+  .credentials input { font-size: 1rem; }
+  .credentials { gap: 1rem; }
+  .divider { margin-block: 1.6em 1em; }
+  .panel { gap: 1.35rem; padding-block: 1.25rem 2rem; }
+}
+
+@media (max-width: 350px) {
+  .fieldRow { grid-template-columns: 1fr; }
+}
+
+
+
